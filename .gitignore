@@ -1,0 +1,15 @@
+# Build output
+target/
+build/
+out/
+
+# Local toolchain (JDK + Paper API sources used for sandbox compile checks)
+.toolchain/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store

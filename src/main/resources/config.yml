@@ -1,0 +1,118 @@
+# SkyBlockClone configuration
+
+island:
+  # World that holds every private island (created automatically, void terrain).
+  world-name: skyblock
+  # Distance in blocks between island plots. Each player owns one grid cell.
+  spacing: 512
+  # Blocks below this Y in the island world count as "the void":
+  # you are teleported back to your island instead of dying.
+  void-y: -32
+
+economy:
+  # Coins a brand-new player starts with.
+  starting-coins: 0
+  # Coins granted each time a skill levels up.
+  skill-levelup-reward: 100
+  # Coins granted when a collection reaches a new tier (I .. VI).
+  collection-tier-rewards:
+    1: 25
+    2: 100
+    3: 500
+    4: 2500
+    5: 10000
+    6: 50000
+
+skills:
+  # Print "+N Mining XP" messages to the player when they earn skill XP.
+  show-xp-messages: true
+
+# Blocks tracked by /collection. These are BLOCK types (what you break),
+# e.g. CLAY for clay blocks, WHEAT for fully-grown wheat.
+collections:
+  - OAK_LOG
+  - BIRCH_LOG
+  - SPRUCE_LOG
+  - JUNGLE_LOG
+  - ACACIA_LOG
+  - DARK_OAK_LOG
+  - MANGROVE_LOG
+  - CHERRY_LOG
+  - PALE_OAK_LOG
+  - COBBLESTONE
+  - STONE
+  - DIRT
+  - SAND
+  - GRAVEL
+  - CLAY
+  - COAL_ORE
+  - DEEPSLATE_COAL_ORE
+  - IRON_ORE
+  - DEEPSLATE_IRON_ORE
+  - GOLD_ORE
+  - DEEPSLATE_GOLD_ORE
+  - COPPER_ORE
+  - DIAMOND_ORE
+  - DEEPSLATE_DIAMOND_ORE
+  - EMERALD_ORE
+  - DEEPSLATE_EMERALD_ORE
+  - REDSTONE_ORE
+  - DEEPSLATE_REDSTONE_ORE
+  - LAPIS_ORE
+  - DEEPSLATE_LAPIS_ORE
+  - OBSIDIAN
+  - NETHER_QUARTZ_ORE
+  - NETHER_GOLD_ORE
+  - ANCIENT_DEBRIS
+  - WHEAT
+  - CARROTS
+  - POTATOES
+  - BEETROOTS
+  - MELON
+  - PUMPKIN
+  - SUGAR_CANE
+  - CACTUS
+  - RED_MUSHROOM
+  - BROWN_MUSHROOM
+
+# Prices used by /sell, in coins per ITEM (the drop, not the block).
+# e.g. breaking clay drops 4 clay balls, so CLAY_BALL sells per ball.
+sell:
+  prices:
+    COBBLESTONE: 1
+    STONE: 1
+    DIRT: 1
+    SAND: 1
+    GRAVEL: 1
+    CLAY_BALL: 1
+    OAK_LOG: 2
+    BIRCH_LOG: 2
+    SPRUCE_LOG: 2
+    JUNGLE_LOG: 2
+    ACACIA_LOG: 2
+    DARK_OAK_LOG: 2
+    MANGROVE_LOG: 2
+    CHERRY_LOG: 2
+    PALE_OAK_LOG: 2
+    OAK_PLANKS: 1
+    STICK: 1
+    COAL: 4
+    IRON_INGOT: 8
+    GOLD_INGOT: 12
+    DIAMOND: 24
+    EMERALD: 40
+    REDSTONE: 4
+    LAPIS_LAZULI: 4
+    COPPER_INGOT: 4
+    QUARTZ: 4
+    OBSIDIAN: 16
+    WHEAT: 3
+    CARROT: 2
+    POTATO: 2
+    BEETROOT: 2
+    MELON_SLICE: 1
+    PUMPKIN: 2
+    SUGAR_CANE: 2
+    CACTUS: 2
+    RED_MUSHROOM: 1
+    BROWN_MUSHROOM: 1

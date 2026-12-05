@@ -1,0 +1,31 @@
+name: SkyBlockClone
+version: '1.0.0'
+main: com.skyblockclone.SkyblockClone
+api-version: '1.21'
+description: Private islands, collections, skills and coins - a SkyBlock-inspired survival experience.
+author: SkyBlockClone Team
+website: https://github.com/Exikoo/skyblock-clone
+
+commands:
+  island:
+    description: Teleport to (or create) your private island.
+    usage: /island [create]
+    aliases: [is, home]
+  collection:
+    description: View your collection progress.
+    usage: /collection
+    aliases: [coll, collections]
+  skills:
+    description: View your skill levels and XP progress.
+    usage: /skills
+    aliases: [skill]
+  sell:
+    description: Sell items from your inventory for coins.
+    usage: /sell <all|hand>
+  balance:
+    description: Check your coin balance.
+    usage: /balance
+    aliases: [bal, coins]
+  pay:
+    description: Pay coins to another online player.
+    usage: /pay <player> <amount>
