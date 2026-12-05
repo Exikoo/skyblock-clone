@@ -36,7 +36,7 @@ without any Hypixel assets, code, or text.
 
 ## Building
 
-Requires **JDK 21+** and Maven.
+Requires **JDK 25+** and Maven.
 
 ```bash
 mvn clean package
@@ -45,7 +45,7 @@ mvn clean package
 The plugin jar lands in `target/SkyBlockClone-1.0.0.jar`.
 Drop it into your Paper server's `plugins/` folder and restart.
 
-Target platform: **Paper 1.21.x** (`api-version: 1.21`).
+Target platform: **Paper 26.3** (`api-version: 26.3`).
 
 ## Configuration
 

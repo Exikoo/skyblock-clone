@@ -1,7 +1,7 @@
 name: SkyBlockClone
 version: '1.0.0'
 main: com.skyblockclone.SkyblockClone
-api-version: '1.21'
+api-version: '26.3'
 description: Private islands, collections, skills and coins - a SkyBlock-inspired survival experience.
 author: SkyBlockClone Team
 website: https://github.com/Exikoo/skyblock-clone
