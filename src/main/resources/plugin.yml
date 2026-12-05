@@ -29,3 +29,7 @@ commands:
   pay:
     description: Pay coins to another online player.
     usage: /pay <player> <amount>
+  menu:
+    description: Open the SkyBlock menu.
+    usage: /menu
+    aliases: [sbmenu]

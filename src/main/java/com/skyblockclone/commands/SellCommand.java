@@ -3,6 +3,7 @@ package com.skyblockclone.commands;
 import com.skyblockclone.SkyblockClone;
 import com.skyblockclone.util.Text;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -67,6 +68,7 @@ public class SellCommand implements CommandExecutor, TabCompleter {
         plugin.getEconomyManager().addCoins(player, total);
         player.sendMessage(Text.color("&aSold &f" + amount + " " + Text.titleCase(held.getType().name())
                 + "&a for &6" + Text.commas(total) + " coins&a."));
+        coinFeedback(player, total);
     }
 
     private void sellAll(Player player, ConfigurationSection prices) {
@@ -106,6 +108,14 @@ public class SellCommand implements CommandExecutor, TabCompleter {
         plugin.getEconomyManager().addCoins(player, totalCoins);
         player.sendMessage(Text.color("&aSold &f" + Text.commas(totalItems) + " items&a for &6"
                 + Text.commas(totalCoins) + " coins&a."));
+        coinFeedback(player, totalCoins);
+    }
+
+    /** Coin jingle plus an action-bar flash of the amount earned. */
+    private void coinFeedback(Player player, long amount) {
+        player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.8f, 1.2f);
+        player.sendActionBar(net.kyori.adventure.text.Component.text(
+                "+" + Text.commas(amount) + " coins", net.kyori.adventure.text.format.NamedTextColor.GOLD));
     }
 
     @Override

@@ -116,3 +116,12 @@ sell:
     CACTUS: 2
     RED_MUSHROOM: 1
     BROWN_MUSHROOM: 1
+
+# ----------------------------------------------------------------- user interface
+ui:
+  # Right-side scoreboard: date, skill levels, coin balance, island.
+  scoreboard: true
+  # Server name + online count in the tab list header/footer.
+  tab-list: true
+  # Overall-level badge in chat: [12] PlayerName: message
+  chat-badges: true

@@ -165,13 +165,14 @@ public class SkillManager {
         int reward = plugin.getConfig().getInt("economy.skill-levelup-reward", 100);
         plugin.getEconomyManager().addCoins(player, reward);
 
-        player.sendMessage(Text.color("&6&lSKILL LEVEL UP! &e" + skill.display() + " " + level
+        player.sendMessage(Text.color("&6&lLEVEL UP! &e" + skill.display() + " &7is now level &a" + level
                 + " &8(+" + Text.commas(reward) + " coins)"));
         player.showTitle(Title.title(
-                Component.text(skill.display() + " " + level, NamedTextColor.GOLD, TextDecoration.BOLD),
-                Component.text("Level up!", NamedTextColor.YELLOW),
+                Component.text("LEVEL UP!", NamedTextColor.GOLD, TextDecoration.BOLD),
+                Component.text(skill.display() + " " + level, NamedTextColor.YELLOW),
                 Title.Times.times(Duration.ofMillis(400), Duration.ofSeconds(2), Duration.ofMillis(800))));
         Location location = player.getLocation();
         player.playSound(location, Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.3f);
+        player.playSound(location, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 0.7f, 1.6f);
     }
 }

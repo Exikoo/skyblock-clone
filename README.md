@@ -20,6 +20,9 @@ without any Hypixel assets, code, or text.
   flash, a chat/title fanfare, a sound, and a coin reward.
 - **Economy** — per-player coin balances, `/sell` at sell-price tiers from
   config, `/pay` to trade with others, starting balance for new players.
+- **Interface** — scoreboard sidebar (date, skills, coins), tab list
+  header/footer, chest-inventory menus for skills/collections, a hotbar
+  "SkyBlock Menu" star, level badges in chat, level-up titles and sounds.
 - **Persistence** — everything saved as YAML (`registry.yml`,
   `players/<uuid>.yml`) with autosave every 5 minutes.
 

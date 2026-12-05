@@ -4,6 +4,7 @@ import com.skyblockclone.collections.CollectionManager;
 import com.skyblockclone.commands.BalanceCommand;
 import com.skyblockclone.commands.CollectionCommand;
 import com.skyblockclone.commands.IslandCommand;
+import com.skyblockclone.commands.MenuCommand;
 import com.skyblockclone.commands.PayCommand;
 import com.skyblockclone.commands.SellCommand;
 import com.skyblockclone.commands.SkillsCommand;
@@ -15,6 +16,9 @@ import com.skyblockclone.listeners.ConnectionListener;
 import com.skyblockclone.listeners.WorldListener;
 import com.skyblockclone.player.DataManager;
 import com.skyblockclone.skills.SkillManager;
+import com.skyblockclone.ui.ChatListener;
+import com.skyblockclone.ui.MenuListener;
+import com.skyblockclone.ui.ScoreboardManager;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.command.TabCompleter;
@@ -31,6 +35,7 @@ public final class SkyblockClone extends JavaPlugin {
     private SkillManager skillManager;
     private CollectionManager collectionManager;
     private EconomyManager economyManager;
+    private ScoreboardManager scoreboardManager;
 
     @Override
     public void onEnable() {
@@ -44,8 +49,11 @@ public final class SkyblockClone extends JavaPlugin {
         economyManager = new EconomyManager(this);
         skillManager = new SkillManager(this);
         collectionManager = new CollectionManager(this);
+        scoreboardManager = new ScoreboardManager(this);
+        scoreboardManager.start();
 
         bindCommand("island", new IslandCommand(this));
+        bindCommand("menu", new MenuCommand(this));
         bindCommand("collection", new CollectionCommand(this));
         bindCommand("skills", new SkillsCommand(this));
         bindCommand("sell", new SellCommand(this));
@@ -55,6 +63,8 @@ public final class SkyblockClone extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new ConnectionListener(this), this);
         getServer().getPluginManager().registerEvents(new BlockListener(this), this);
         getServer().getPluginManager().registerEvents(new WorldListener(this), this);
+        getServer().getPluginManager().registerEvents(new MenuListener(this), this);
+        getServer().getPluginManager().registerEvents(new ChatListener(this), this);
 
         long autosaveTicks = 20L * 60L * 5L; // every 5 minutes
         getServer().getScheduler().runTaskTimer(this, dataManager::saveAll, autosaveTicks, autosaveTicks);
@@ -107,5 +117,9 @@ public final class SkyblockClone extends JavaPlugin {
 
     public EconomyManager getEconomyManager() {
         return economyManager;
+    }
+
+    public ScoreboardManager getScoreboardManager() {
+        return scoreboardManager;
     }
 }
